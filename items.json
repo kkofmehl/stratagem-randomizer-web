@@ -271,6 +271,11 @@
       "name": "R-40 Sightliner",
       "warbond": "Scope of Authority",
       "icon": "/images/primary/R-40_Sightliner_Primary_Render.png"
+    },
+    {
+      "name": "CE-96 Lasgun",
+      "warbond": "Desert Legionnaires",
+      "icon": null
     }
   ],
   "SECONDARY": [
@@ -360,11 +365,6 @@
       "warbond": "ODST",
       "icon": "/images/secondary/M6C_SOCOM_Pistol_Secondary_Weaponry.png"
     },
-    { 
-      "name": "CQC-9 Defoliation Tool",
-      "warbond": "Python Commandos",
-      "icon": "/images/secondary/CQC-9_Defoliation_Tool_Secondary_Weaponry.png"
-    },
     {
       "name": "P-35 Re-Educator",
       "warbond": "Redacted Regiment",
@@ -399,6 +399,11 @@
       "name": "P-44 Mist",
       "warbond": "Scope of Authority",
       "icon": "/images/secondary/P-44_Mist_Secondary_Render.png"
+    },
+    {
+      "name": "CQC-63 Crysknife",
+      "warbond": "Desert Legionnaires",
+      "icon": null
     }
   ],
   "GRENADES": [
@@ -1157,6 +1162,18 @@
     {
       "name": "SS-15 Focal Point",
       "warbond": "Scope of Authority",
+      "icon": null,
+      "class": "Medium"
+    },
+    {
+      "name": "PS-26 Death Commando",
+      "warbond": "Desert Legionnaires",
+      "icon": null,
+      "class": "Light"
+    },
+    {
+      "name": "PS-01 Interplanetary Soldier",
+      "warbond": "Desert Legionnaires",
       "icon": null,
       "class": "Medium"
     }

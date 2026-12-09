@@ -73,6 +73,37 @@ test.describe('Randomizer Consistency Tests', () => {
     expect(stratagems.SUPPORT.some((s) => s.name === 'LAS-44 Nova' && s.warbond === wb)).toBeTruthy();
   });
 
+  test('Desert Legionnaires warbond data is present', () => {
+    const items = loadJson('items.json');
+    const stratagems = loadJson('stratagems.json');
+    const wb = 'Desert Legionnaires';
+
+    expect(items.PRIMARY.some((i) => i.name === 'CE-96 Lasgun' && i.warbond === wb)).toBeTruthy();
+    expect(items.SECONDARY.some((i) => i.name === 'CQC-63 Crysknife' && i.warbond === wb)).toBeTruthy();
+    expect(
+      items.ARMOR.some((i) => i.name === 'PS-26 Death Commando' && i.warbond === wb && i.class === 'Light')
+    ).toBeTruthy();
+    expect(
+      items.ARMOR.some(
+        (i) => i.name === 'PS-01 Interplanetary Soldier' && i.warbond === wb && i.class === 'Medium'
+      )
+    ).toBeTruthy();
+    expect(stratagems.SUPPORT.some((s) => s.name === 'BOM-30 Stone Burner' && s.warbond === wb)).toBeTruthy();
+    expect(stratagems.SUPPORT.some((s) => s.name === 'DI-2 Shield Piercer' && s.warbond === wb)).toBeTruthy();
+  });
+
+  test('stratagems missing from the wiki comparison are present', () => {
+    const items = loadJson('items.json');
+    const stratagems = loadJson('stratagems.json');
+
+    expect(stratagems.EAGLES.some((s) => s.name === 'Eagle Gas Airstrike')).toBeTruthy();
+    expect(stratagems.SUPPORT.some((s) => s.name === 'M-104 Incinerator FRV')).toBeTruthy();
+    expect(
+      stratagems.SUPPORT.some((s) => s.name === 'CQC-9 Defoliation Tool' && s.warbond === 'Python Commandos')
+    ).toBeTruthy();
+    expect(items.SECONDARY.some((i) => i.name === 'CQC-9 Defoliation Tool')).toBeFalsy();
+  });
+
   test('multiple randomizations should generate different loadouts', async ({ page }) => {
     await page.goto('/');
     

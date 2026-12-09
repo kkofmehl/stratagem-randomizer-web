@@ -104,6 +104,10 @@
     {
       "name": "Eagle 110mm Rocket Pods",
       "icon": "/images/icons/eagle-110mm-rocket-pods.png"
+    },
+    {
+      "name": "Eagle Gas Airstrike",
+      "icon": "/images/icons/Eagle_Gas_Airstrike_Stratagem_Icon.svg"
     }
   ],
   "ORBITALS": [
@@ -406,6 +410,25 @@
       "name": "LAS-44 Nova",
       "warbond": "Scope of Authority",
       "icon": "/images/icons/Nova_Stratagem_Icon.svg"
+    },
+    {
+      "name": "BOM-30 Stone Burner",
+      "warbond": "Desert Legionnaires",
+      "icon": null
+    },
+    {
+      "name": "DI-2 Shield Piercer",
+      "warbond": "Desert Legionnaires",
+      "icon": null
+    },
+    {
+      "name": "M-104 Incinerator FRV",
+      "icon": "/images/icons/Incinerator_FRV_Stratagem_Icon.svg"
+    },
+    {
+      "name": "CQC-9 Defoliation Tool",
+      "warbond": "Python Commandos",
+      "icon": "/images/icons/Defoliation_Tool_Stratagem_Icon.svg"
     }
   ]
 } 

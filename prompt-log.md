@@ -131,3 +131,43 @@ All items were tagged with `"warbond": "Redacted Regiment"` to match the existin
 **Actions Taken:**
 - Explored `items.json`, `stratagems.json`, `server.js`, `public/script.js`, and Playwright tests.
 - Documented schemas, warbond discovery via `/api/warbonds`, icon path conventions, and consistency-test patterns from Entrenched Division / Exo Experts.
+
+## 2026-12-09
+
+### Add Obedient Democracy Support Troopers Legendary Warbond
+**Prompt:** We need to add the warbond items from https://helldivers.wiki.gg/wiki/Obedient_Democracy_Support_Troopers_Legendary_Warbond Primary/Secondary weapons Armor sets
+
+**Actions Taken:**
+- Fetched the Helldivers wiki reward tables (3 primaries, 1 secondary, 2 medium armor sets; no grenades or stratagems).
+- Confirmed these entries are already in `items.json` under `"warbond": "ODST"`, with weapon icons on disk:
+  - **Primary:** MA5C Assault Rifle, M7S SMG, M90A Shotgun
+  - **Secondary:** M6C/SOCOM Pistol
+  - **Armor:** A-9 Helljumper Body Armor (Medium), A-35 Recon Armor (Medium)
+- No data changes; helmets, capes, player cards, titles, and vehicle patterns are cosmetics and are not tracked.
+
+### Add Desert Legionnaires Legendary Warbond
+**Prompt:** How about the Desert Legionnaires one? https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond If I don't have this one pulled in, let's do it
+
+**Actions Taken:**
+- Confirmed Desert Legionnaires was not in `items.json` or `stratagems.json`.
+- Wiki reward tables are still marked pending (warbond releases December 15, 2026). Added the listed loadout items with `"warbond": "Desert Legionnaires"`:
+  - **Primary:** CE-96 Lasgun
+  - **Secondary:** CQC-63 Crysknife (melee)
+  - **Armor:** PS-26 Death Commando (Light), PS-01 Interplanetary Soldier (Medium)
+  - **SUPPORT stratagems:** BOM-30 Stone Burner, DI-2 Shield Piercer
+- Skipped cosmetics (helmets, capes, player cards, patterns, emote, title). No grenades or boosters on the page.
+- Wiki image files for these items are not uploaded yet, so `icon` is null.
+- Added `tests/consistency.spec.js` check that these entries exist.
+
+### Compare wiki stratagems with stratagems.json
+**Prompt:** Also, do a comparison between this page and what we have in our stratagems.json file. I think I'm missing some. One I know I'm missing is the Egale Gas Airstrike, for instance https://helldivers.wiki.gg/wiki/Stratagems
+
+**Actions Taken:**
+- Compared the wiki Cargo `Stratagems` table (the list behind that page) with `stratagems.json`.
+- Added the loadout stratagems that were actually absent:
+  - **EAGLES:** Eagle Gas Airstrike (Hangar unlock)
+  - **SUPPORT:** M-104 Incinerator FRV (Serene Guardian campaign), CQC-9 Defoliation Tool (Python Commandos)
+- Moved CQC-9 Defoliation Tool out of `items.json` SECONDARY; the wiki classifies it as a support-weapon stratagem, not a sidearm.
+- Left out temporary Liberty Day 2026 stratagems (Eagle Fly By, Orbital Confetti) and mission/ship stratagems (Reinforce, Resupply, Hellbomb, drills, and similar).
+- Downloaded wiki stratagem icons for the three additions.
+- Added a consistency test for these entries.
